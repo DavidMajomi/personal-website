@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@plugin "daisyui";
+
 
 :root {
     font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
@@ -22,7 +24,10 @@
   html, body {
     overflow-x: hidden;
     /* 1c398e */
+    /* 04121f */
     background-image: linear-gradient(#1c398e, #02111f);
+    
+    /* background-image: linear-gradient(#04121f, #02111f); */
     /* background-image: linear-gradient(#0c264f, #02111f); */
   }
   
@@ -50,7 +55,7 @@
   }
   
   h1 {
-    font-size: 3.2em;
+    /* font-size: 3.2em; */
     line-height: 1.1;
   }
   
