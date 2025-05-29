@@ -1,74 +1,19 @@
 import React from 'react';
 import Navbar from './components/Navbar';
-import Hero from './components/Hero'
 import Home from './components/Home'
+import Github from './components/Github'
+import Overview from './components/Overview';
 
 import './App.css'
 
 function App() {
   return (
     <>
-      {/* <Hero /> */}
-      <Navbar />
-      <Home />
-
-      
-
-      <div>
-        <h1>big Up</h1>
-        <h1>Vite + React</h1>
-        <p>More Info for the screen</p>
-        <p>More Info for the screen</p>
-        <p>More Info for the screen</p>
-        <p>More Info for the screen</p>
-        <p>More Info for the screen</p>
-        <p>More Info for the screen</p>
-        <p>More Info for the screen</p>
-        <p>More Info for the screen</p>
-        <p>More Info for the screen</p>
-        <p>More Info for the screen</p>
-        <p>More Info for the screen</p>
-        <p>More Info for the screen</p>
-        <p>More Info for the screen</p>
-        <p>More Info for the screen</p>
-        <p>More Info for the screen</p>
-        <p>More Info for the screen</p>
-        <p>More Info for the screen</p>
-        <p>More Info for the screen</p>
-        <p>More Info for the screen</p>
-        <p>More Info for the screen</p>
-        <p>More Info for the screen</p>
-        <p>More Info for the screen</p>
-        <p>More Info for the screen</p>
-        <p>More Info for the screen</p>
-        <p>More Info for the screen</p>
-        <p>More Info for the screen</p>
-        <p>More Info for the screen</p>
-        <p>More Info for the screen</p>
-        <p>More Info for the screen</p>
-        <p>More Info for the screen</p>
-        <p>More Info for the screen</p>
-        <p>More Info for the screen</p>
-        <p>More Info for the screen</p>
-        <p>More Info for the screen</p>
-        <p>More Info for the screen</p>
-        <p>More Info for the screen</p>
-        <p>More Info for the screen</p>
-        <p>More Info for the screen</p>
-        <p>More Info for the screen</p>
-        <p>More Info for the screen</p>
-        <p>More Info for the screen</p>
-        <p>More Info for the screen</p>
-        <p>More Info for the screen</p>
-        <p>More Info for the screen</p>
-        <p>More Info for the screen</p>
-        <p>More Info for the screen</p>
-        <p>More Info for the screen</p>
-        <p>More Info for the screen</p>
-        <p>More Info for the screen</p>
-        <p>More Info for the screen</p>
-        <p>More Info for the screen</p>
-      </div>
+      <div className=''>
+        <Navbar />
+        <Home />
+        <Overview />
+     </div>
     </>
   );
 }
