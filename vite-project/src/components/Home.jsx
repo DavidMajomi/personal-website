@@ -5,8 +5,8 @@ import '../css/Home.css'
 function Home() {
     return (
         <>
-            <div className=' bg-cover bg-[url(./assets/oooscillate.svg)] bg-no-repeat min-h-dvh'>
-                <div className="px-2 sm:px-10 md:px-20 pt-[10vh] sm:pt-[20vh] fade-in">
+            <div className=' bg-cover bg-[url(./assets/oooscillate.svg)] bg-no-repeat min-h-svh'>
+                <div className="px-2 sm:px-10 md:px-20 pt-[10svh] sm:pt-[20svh] fade-in">
 
                     <h1 className='text-4xl sm:text-[3.2em]'>Hi, I'm David Majomi</h1>
                     <div className='sm:text-base md:text-lg lg:text-xl: xl:text-4xl'>
