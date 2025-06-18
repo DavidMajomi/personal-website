@@ -13,12 +13,12 @@ function Main() {
         <h1 className='text-4xl sm:text-[3.2em]'>Hi, I'm David Majomi</h1>
         <div className='sm:text-base md:text-lg lg:text-xl: xl:text-4xl'>
             <div className='text-[#aea9ce]'>
-                {/* <Typewriter
+                <Typewriter
                     onInit={(typewriter) => {
                         typewriter.typeString('Computer Science & Mathematics Student | Software Engineer | 1x Rutgers ACM Hackathon Winner')
                         .start();
                     }}
-                /> */}
+                />
                 <p>&nbsp;</p>
                 <p>I am a Computer Science and Mathematics double major at Rutgers University set to graduate in May 2026.
                     As the President of the Math Club and a Staff Writer for the College Newspaper, 
