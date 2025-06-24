@@ -13,7 +13,7 @@ function ExperienceOverview () {
       <>
       <div>
 
-        <h3 className='text-start text-2xl lg:text-2xl w-full'>Career and Professional Development</h3>
+        <h4 className='text-start text-2xl m-0 w-full'>Career and Professional Development</h4>
         
         <Timeline className='w-60'>
             <Timeline.Item>
@@ -39,11 +39,6 @@ function ExperienceOverview () {
             <Timeline.Item>
                 <p>Vanguard Technology Development Explore Program</p>
                 <small>July 2024</small>
-                <p>&nbsp;</p>
-            </Timeline.Item>
-            <Timeline.Item>
-                <p>Schneider Electric Global Student Experience Digital Track</p>
-                <small>July 2024 - August 2024</small>
                 <p>&nbsp;</p>
             </Timeline.Item>
             <Timeline.Item>

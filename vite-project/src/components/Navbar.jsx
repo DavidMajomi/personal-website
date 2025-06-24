@@ -12,7 +12,7 @@ function Navbar () {
           {/* <FiHome /> */}
           <li><a href="/" className="hover:text-blue-300">Home</a></li>
           <li><a href="/" className="hover:text-blue-300">Overview</a></li>
-          <li><a href="/" className="hover:text-blue-300">Services</a></li>
+          <li><a href="/" className="hover:text-blue-300">Blog</a></li>
           <li><a href="/" className="hover:text-blue-300">Contact</a></li>
         </ul>
       </nav>
