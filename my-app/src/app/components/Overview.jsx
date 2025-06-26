@@ -82,46 +82,46 @@ function Overview () {
 
     return (
       <>
-        <div className="pt-15 px-2 sm:px-5 min-h-svh">
-        <div className='flex flex-row flex-wrap justify-start'>
-          <div className='pt-[1svh] md:mr-5 lg:w-30/100 xl:w-3/10'>
-            <ExperienceOverview/>
+      <div className="pt-15 px-2 sm:px-5 min-h-svh">
+      <div className='flex flex-row flex-wrap justify-start'>
+        <div className='pt-[1svh] md:mr-5 lg:w-30/100 xl:w-3/10'>
+          <ExperienceOverview/>
+        </div>
+
+        <div className='flex flex-col  w-full lg:w-65/100 xl:w-68/100'>
+          <div className='w-full p-0 m-0'>
+            <h2 className='text-start text-2xl'>Currently</h2>
+
+            <p>Scrolling on <em className='underline'><a href={linkedInUrl} target="_blank">Linkedin</a></em></p>
+            <p>Hacking away on <em className='underline'><a href={githubUrl} target="_blank">Github</a></em></p>
+            <p>Writing on ML and the Learning Problem</p>
+            <p>Re-reading: <em className='underline'><a href={readingLink} target="_blank">{reading}</a></em></p>
           </div>
 
-          <div className='flex flex-col  w-full lg:w-65/100 xl:w-68/100'>
-            <div className='w-full p-0 m-0'>
-              <h2 className='text-start text-2xl'>Currently</h2>
+          <div className='m-0 h-min flex flex-row flex-wrap'>
 
-              <p>Scrolling on <em className='underline'><a href={linkedInUrl} target="_blank">Linkedin</a></em></p>
-              <p>Hacking away on <em className='underline'><a href={githubUrl} target="_blank">Github</a></em></p>
-              <p>Writing on ML and the Learning Problem</p>
-              <p>Re-reading: <em className='underline'><a href={readingLink} target="_blank">{reading}</a></em></p>
+            <div className="p-0 m-0 w-full lg:min-w-3/10 lg:w-36/100 h-min">
+              <Currently/>
             </div>
 
-            <div className='m-0 h-min flex flex-row flex-wrap'>
-
-              <div className="p-0 m-0 w-full lg:min-w-3/10 lg:w-36/100 h-min">
-                <Currently/>
-              </div>
-
-              <div className='rounded-lg h-min w-full lg:ml-3 lg:w-62/100 xl:w-62/100 bg-white/30 backdrop-blur-md mt-12'> 
-                <div>
-                  {
-                    isActive.active && <Details keyStr={ isActive.content }/>
-                  }
-                </div>
+            <div className='rounded-lg h-min w-full lg:ml-3 lg:w-62/100 xl:w-62/100 bg-white/30 backdrop-blur-md mt-12'> 
+              <div>
+                {
+                  isActive.active && <Details keyStr={ isActive.content }/>
+                }
               </div>
             </div>
-
-            <div className="px-0 py-5">
-              <p>&nbsp;</p>
-              <h2 className='text-start text-2xl'>Coding</h2>
-              <Github />
-            </div>
-
           </div>
+
+          <div className="px-0 py-5">
+            <p>&nbsp;</p>
+            <h2 className='text-start text-2xl'>Coding</h2>
+            <Github />
+          </div>
+
         </div>
-        </div>
+      </div>
+      </div>
       </>
     )
 }
