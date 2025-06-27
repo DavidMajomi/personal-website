@@ -11,12 +11,27 @@ function Overview () {
         content : ""
     })
 
-    const engineeringAndResearch = {"Protein Subcellular Localization Using ML" : 2025,
-                                    "EconSim - Macroeconomic Simulation for Forecasting" : 2025,
-                                    "CV Saavy - AI-powered Resume Review" : 2024,
-                                    "Cplusplus sqlite3 database abstraction" : 2024,
-                                    "High Performance Loan Management System" : 2024
+  const allProjectDetails = {
+    "Protein Subcellular Localization Using ML" : {date: 2025, summary: "Very fake summary", links : [{name: "Very fake url"}], engineeringAndResearch: true},
+    "EconSim - Macroeconomic Simulation for Forecasting" : {date: 2025, summary: "Very fake summary for", links : [{name: "Very fake url"}],engineeringAndResearch: true},
+    "CV Saavy - AI-powered Resume Review" : {date: 2025, summary: "Very fake summary for", links : [{name: "Very fake url"}], engineeringAndResearch: true},
+    "Cplusplus sqlite3 database abstraction" :  {date: 2025, summary: "Very fake summary for", links : [{name: "Very fake url"}], engineeringAndResearch: true},
+    "High Performance Loan Management System" : {date: 2025, summary: "Very fake summary for", links : [{name: "Very fake url"}], engineeringAndResearch: true}
+}
+
+  let engineeringAndResearch = {}
+
+  for (let key in allProjectDetails) {
+    let data = allProjectDetails[key]
+    let type = data.engineeringAndResearch
+    let date = data.date
+    
+    if (type == true) {
+      engineeringAndResearch[key] = date
     }
+
+  }
+              
     
     const reading = "Deep Learning for Cross-Domain Data Fusion in Urban Computing";
     const readingLink = "https://arxiv.org/pdf/2402.19348";
@@ -38,6 +53,9 @@ function Overview () {
     // 5. Project type e.g writing, research, engineering 
 
     // Suggestion: Use a combination of classes and dicts or just use dicts
+    // Could also use tuple with dict instead
+
+    
 
     const allDetails = {
         "Protein Subcellular Localization Using ML" : "Used Machine Learning to classify proteins into subcellular",
