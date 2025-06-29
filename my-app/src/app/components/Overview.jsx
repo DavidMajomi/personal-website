@@ -11,7 +11,13 @@ function Overview () {
       content : ""
   })
 
-  const allProjectDetails = {
+  const allDetails = {
+    "EconSim - Macroeconomic Simulation for Forecasting": {
+      date: 2025,
+      summary: "Very fake summary for Econsim",
+      links: [{ name: "Very fake url", value: "www.example.com"}],
+      engineeringAndResearch: true,
+    },
     "Protein Subcellular Localization Using ML": {
       date: 2025,
       summary:
@@ -21,12 +27,6 @@ function Overview () {
       links: [{ name: "Code", value: "https://www.example.com"}],
       engineeringAndResearch: true,
     },
-    "EconSim - Macroeconomic Simulation for Forecasting": {
-      date: 2025,
-      summary: "Very fake summary for Econsim",
-      links: [{ name: "Very fake url", value: "www.example.com"}],
-      engineeringAndResearch: true,
-    },
     "CV Saavy - AI-powered Resume Review": {
       date: 2025,
       summary: "Very fake summary for Cv saavy",
@@ -34,32 +34,43 @@ function Overview () {
       engineeringAndResearch: true,
     },
     "Cplusplus sqlite3 database abstraction": {
-      date: 2025,
+      date: 2024,
       summary: "Very fake summary for",
       links: [{ name: "Very fake url" }],
       engineeringAndResearch: true,
     },
     "High Performance Loan Management System": {
-      date: 2025,
+      date: 2024,
       summary: "Very fake summary for",
       links: [{ name: "Very fake url" }],
       engineeringAndResearch: true,
+    },
+    "AI in Academics: Navigating Ethics, University Policies, and Enhanced Learning": {
+      date: 2025,
+      summary: "Very fake summary for",
+      links: [{ name: "Very fake url" }],
+      speaking: true,
     },
   };
 
 
   let engineeringAndResearch = {}
+  let speaking = {}
 
-  for (let key in allProjectDetails) {
-    let data = allProjectDetails[key]
-    let type = data.engineeringAndResearch
+  for (let key in allDetails) {
+    let data = allDetails[key]
+    let engineeringAndResearchSection = data.engineeringAndResearch
+    let speakingSection = data.speaking
     let date = data.date
     
-    if (type == true) {
+    if (engineeringAndResearchSection == true) {
       engineeringAndResearch[key] = date
     }
+
+    if (speakingSection == true) {
+      speaking[key] = date
+    }
   }
-              
     
   const reading = "Deep Learning for Cross-Domain Data Fusion in Urban Computing";
   const readingLink = "https://arxiv.org/pdf/2402.19348";
@@ -72,19 +83,19 @@ function Overview () {
   }
 
   function Details(props) {
-    let items = allProjectDetails[props.keyStr].links
+    let items = allDetails[props.keyStr].links
 
     return (
       
       <>
       <div className='p-2'>
         <h5 className='py-2 text-start text-lg'>{props.keyStr}</h5>
-        <p>{allProjectDetails[props.keyStr].summary}</p>
+        <p>{allDetails[props.keyStr].summary}</p>
         
         <div className="my-5 flex flex-row">
           {items.map(( value, index ) => (
 
-            <div key={index} className="rounded-lg bg-blue-900 w-min px-2 mx-2">
+            <div key={index} className="rounded-lg bg-blue-900 px-2 mx-2">
               <em><a href={value.value} target="_blank">{value.name}</a></em>
             </div>
 
@@ -105,14 +116,23 @@ function Overview () {
         <h5 className='text-start text-xl '>Engineering and Research</h5>
 
         {Object.entries(engineeringAndResearch).map(([key, value]) => (
-            <p  key={key}className='flex px-2 py-1 text-sm justify-between hover:bg-blue-500 rounded-lg active:bg-blue-500 rounded-lg' onClick={() => updateContent(key)}>
-                <span>{key}</span>
-                <span>{value}</span>
+            <p key={key}className='flex px-2 py-1 text-sm justify-between hover:bg-blue-500 rounded-lg active:bg-blue-500 rounded-lg' onClick={() => updateContent(key)}>
+                <span className='truncate'>{key}</span>
+                <span className='pl-5'>{value}</span>
             </p>                        
         ))}
+
         <p>&nbsp;</p>
         <h4 className='text-start text-2xl'>Writing</h4>
         <p className='px-2 hover:bg-blue-500  active:bg-blue-500 rounded-lg'>Ethical and Responsible Use of AI in Academic Study</p>
+        <p>&nbsp;</p>
+        <h4 className='text-start text-2xl'>Speaking</h4>
+        {Object.entries(speaking).map(([key, value]) => (
+            <p  key={key}className='flex px-2 py-1 text-sm justify-between hover:bg-blue-500 rounded-lg active:bg-blue-500 rounded-lg' onClick={() => updateContent(key)}>
+                <span className='truncate'>{key}</span>
+                <span className='pl-5'>{value}</span>
+            </p>                        
+        ))}
       </div>
       </>
     )
@@ -126,8 +146,8 @@ function Overview () {
         <ExperienceOverview/>
       </div>
 
-      <div className='flex flex-col  w-full lg:w-66/100 xl:w-68/100'>
-        <div className='w-full p-1 m-0'>
+      <div className='flex flex-col  w-full lg:w-67/100 xl:w-68/100'>
+        <div className='w-full m-0'>
           <h1 className='text-start text-2xl'>Currently</h1>
 
           <p>Scrolling on <em className='underline'><a href={linkedInUrl} target="_blank">Linkedin</a></em></p>
@@ -136,13 +156,13 @@ function Overview () {
           <p>Re-reading: <em className='underline'><a href={readingLink} target="_blank">{reading}</a></em></p>
         </div>
 
-        <div className='m-1 h-min flex flex-row flex-wrap'>
+        <div className='h-min flex flex-row flex-wrap'>
 
-          <div className="p-1 m-0 w-full lg:min-w-3/10 lg:w-36/100 h-min">
+          <div className="m-0 w-full lg:min-w-3/10 lg:w-36/100 h-min">
             <Currently/>
           </div>
 
-          <div className='rounded-lg h-min w-full lg:ml-4 lg:w-62/100 xl:w-62/100 bg-white/30 backdrop-blur-md mt-12'> 
+          <div className='rounded-lg h-min w-full lg:ml-4 lg:w-61/100 xl:w-62/100 bg-white/30 backdrop-blur-md mt-12'> 
             <div>
               {
                 isActive.active && <Details keyStr={ isActive.content }/>
@@ -155,6 +175,7 @@ function Overview () {
           <p>&nbsp;</p>
           <h1 className='text-start text-2xl'>Coding</h1>
           <Github />
+          <p>&nbsp;</p>
         </div>
 
       </div>
