@@ -14,8 +14,9 @@ function Overview () {
   const allDetails = {
     "EconSim - Macroeconomic Simulation for Forecasting": {
       date: 2025,
-      summary: "Very fake summary for Econsim",
-      links: [{ name: "Very fake url", value: "www.example.com"}],
+      summary: `Building a system that combines simulation-driven reinforcement learning with time series forecasting to enable intelligent, future-aware decision-making in dynamic environments. 
+      The goal is to use economic data to drive a simulated environment in which an RL agent can be trained.`,
+      links: [{ name: "Code", value: "https://github.com/DavidMajomi/EconSim"}],
       engineeringAndResearch: true,
     },
     "Protein Subcellular Localization Using ML": {
@@ -27,7 +28,7 @@ function Overview () {
       links: [{ name: "Code", value: "https://www.example.com"}],
       engineeringAndResearch: true,
     },
-    "CV Saavy - AI-powered Resume Review": {
+    "CV Saavy (AI-powered Resume Review)": {
       date: 2025,
       summary: "Very fake summary for Cv saavy",
       links: [{ name: "Very fake url" }],
@@ -35,13 +36,15 @@ function Overview () {
     },
     "Cplusplus sqlite3 database abstraction": {
       date: 2024,
-      summary: "Very fake summary for",
+      summary: `Built a lightweight abstraction over the sqlite3 API to streamline setup and improve reusability across multiple projects. 
+                Added structured error handling to surface meaningful messages for smooth debugging.`,
       links: [{ name: "Very fake url" }],
       engineeringAndResearch: true,
     },
     "High Performance Loan Management System": {
       date: 2024,
-      summary: "Very fake summary for",
+      summary: `Built a hybrid loan management system using a C++ DLL with a Python socket backend for efficient server-client communication, real-time economic data integration for applicant scoring, and a local Flask web interface. 
+                Also explored basic ML models for acceptance prediction with near-zero error (MSE ≈ 5e-08).`,
       links: [{ name: "Very fake url" }],
       engineeringAndResearch: true,
     },
@@ -88,7 +91,7 @@ function Overview () {
     return (
       
       <>
-      <div className='p-2'>
+      <div className='p-2 mt-0'>
         <h5 className='py-2 text-start text-lg'>{props.keyStr}</h5>
         <p>{allDetails[props.keyStr].summary}</p>
         
@@ -111,7 +114,7 @@ function Overview () {
 
     return (
       <>
-      <div className='w-full p-0 m-o'>
+      <div className='w-full p-0 m-0'>
         <h4 className='text-start text-2xl'>Projects</h4>
         <h5 className='text-start text-xl '>Engineering and Research</h5>
 
@@ -122,10 +125,8 @@ function Overview () {
             </p>                        
         ))}
 
-        <p>&nbsp;</p>
         <h4 className='text-start text-2xl'>Writing</h4>
         <p className='px-2 hover:bg-blue-500  active:bg-blue-500 rounded-lg'>Ethical and Responsible Use of AI in Academic Study</p>
-        <p>&nbsp;</p>
         <h4 className='text-start text-2xl'>Speaking</h4>
         {Object.entries(speaking).map(([key, value]) => (
             <p  key={key}className='flex px-2 py-1 text-sm justify-between hover:bg-blue-500 rounded-lg active:bg-blue-500 rounded-lg' onClick={() => updateContent(key)}>
@@ -140,6 +141,7 @@ function Overview () {
 
   return (
     <>
+    <section id="overview">
     <div className="pt-16 px-2 sm:px-5 min-h-svh">
     <div className='flex flex-row flex-wrap justify-start'>
       <div className='pt-[0svh] md:mr-5 lg:w-30/100 xl:w-3/10'>
@@ -162,7 +164,7 @@ function Overview () {
             <Currently/>
           </div>
 
-          <div className='rounded-lg h-min w-full lg:ml-4 lg:w-61/100 xl:w-62/100 bg-white/30 backdrop-blur-md mt-12'> 
+          <div className='rounded-lg h-min w-full lg:ml-4 lg:w-61/100 xl:w-62/100 bg-white/30 backdrop-blur-md mt-6'> 
             <div>
               {
                 isActive.active && <Details keyStr={ isActive.content }/>
@@ -171,8 +173,7 @@ function Overview () {
           </div>
         </div>
 
-        <div className="px-1 py-5">
-          <p>&nbsp;</p>
+        <div className="px-1 pt-0 mt-0">
           <h1 className='text-start text-2xl'>Coding</h1>
           <Github />
           <p>&nbsp;</p>
@@ -181,7 +182,10 @@ function Overview () {
       </div>
     </div>
     </div>
-    </>
+        
+
+    </section>
+        </>
   )
 }
 

@@ -13,12 +13,13 @@ function Main() {
 
   return (
     <>
+    <section id="home">
     <div className='relative bg-cover bg-[url(./assets/oooscillate.svg)] bg-no-repeat min-h-svh'>
         <div className="px-2 sm:px-10 md:px-20 pt-[10svh] sm:pt-[15svh] fade-in">
 
         <h1 className='text-4xl sm:text-[3.2em]'>Hi, I'm David Majomi</h1>
         <div className='sm:text-base md:text-lg lg:text-xl: xl:text-4xl'>
-            <div className='text-[#aea9ce]'>
+            <div className=''>
                 <Typewriter
                     onInit={(typewriter) => {
                         typewriter.typeString('Computer Science & Mathematics Student | Software Engineer | 1x Rutgers ACM Hackathon Winner')
@@ -26,13 +27,12 @@ function Main() {
                     }}
                 />
                 <p>&nbsp;</p>
-                <p>I am a Computer Science and Mathematics double major at Rutgers University set to graduate in May 2026.
-                    As the President of the Math Club and a Staff Writer for the College Newspaper, 
-                    I combine technical expertise with leadership and communication skills, consistently applying them to solve problems and drive meaningful change.</p>
+                <p>I am a CS & Math double major at Rutgers University
+                    passionate about leveraging technology to enhance human capabilities from learning to decision making, while ensuring tech and AI systems remain transparent, and human centered.</p>
                 <p>&nbsp;</p>
             </div>
             <h3>TECHNICAL SKILLS:</h3>
-            <div className='text-[#aea9ce]'>
+            <div className=''>
                 <li>Backend: Flask, REST APIs, PHP, MariaDB/MySQL, SQLite3, Docker</li>
                 <li>Fronten: HtML, CSS, Javascript, React Js</li>
                 <li>Languages: C++, Python, Java, SQL, GO</li>
@@ -49,7 +49,7 @@ function Main() {
                 </button>
         </div>
     </div>
-        
+    </section>
     </>
   )
 }
