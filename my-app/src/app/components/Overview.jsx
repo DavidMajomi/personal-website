@@ -25,33 +25,45 @@ function Overview () {
         `Built a machine learning model to predict where proteins are localized within a cell, using sequence data and some feature engineering. 
         Played around with different algorithms, cleaned up a bunch of noisy data, and ended up with something that performs well across standard metrics. 
         Super fun project blending biology and ML in a clean way.`,
-      links: [{ name: "Code", value: "https://www.example.com"}],
+      links: [{/* { name: "Code", value: "https://www.example.com"} */}],
       engineeringAndResearch: true,
     },
     "CV Saavy (AI-powered Resume Review)": {
       date: 2025,
-      summary: "Very fake summary for Cv saavy",
-      links: [{ name: "Very fake url" }],
+      summary: "More details coming soon",
+      links: [{/*{ name: "Very fake url" }*/}],
       engineeringAndResearch: true,
     },
     "Cplusplus sqlite3 database abstraction": {
       date: 2024,
       summary: `Built a lightweight abstraction over the sqlite3 API to streamline setup and improve reusability across multiple projects. 
                 Added structured error handling to surface meaningful messages for smooth debugging.`,
-      links: [{ name: "Very fake url" }],
+      links: [{/*{ name: "Very fake url" }*/}],
       engineeringAndResearch: true,
     },
     "High Performance Loan Management System": {
       date: 2024,
       summary: `Built a hybrid loan management system using a C++ DLL with a Python socket backend for efficient server-client communication, real-time economic data integration for applicant scoring, and a local Flask web interface. 
                 Also explored basic ML models for acceptance prediction with near-zero error (MSE ≈ 5e-08).`,
-      links: [{ name: "Very fake url" }],
+      links: [{/*{ name: "Very fake url" }*/}],
       engineeringAndResearch: true,
+    },
+    "A Short Look into Machine Learning and the Learning Problem": {
+      date: 2025,
+      summary: "Wrote a short overview on machine learning and the formalization of the learning problem.",
+      links: [{ name: "Article", value: "https://davidmajomi.substack.com/p/a-short-look-into-machine-learning"}],
+      writing: true,
+    },
+    "Ethical and Responsible Use of AI in Academic Study": {
+      date: 2024,
+      summary: "Wrote on how to navigate ethics and enhanced learning with AI while I was on the college newspaper.",
+      links: [{ name: "Article", value: "https://gleaner.rutgers.edu/2024/11/27/ethical-and-responsible-use-of-ai-in-academic-study/"}],
+      writing: true,
     },
     "AI in Academics: Navigating Ethics, University Policies, and Enhanced Learning": {
       date: 2025,
-      summary: "Very fake summary for",
-      links: [{ name: "Very fake url" }],
+      summary: "More details coming soon",
+      links: [{/*{ name: "Very fake url" }*/}],
       speaking: true,
     },
   };
@@ -59,15 +71,21 @@ function Overview () {
 
   let engineeringAndResearch = {}
   let speaking = {}
+  let writing = {}
 
   for (let key in allDetails) {
     let data = allDetails[key]
     let engineeringAndResearchSection = data.engineeringAndResearch
     let speakingSection = data.speaking
+    let writingSection = data.writing
     let date = data.date
     
     if (engineeringAndResearchSection == true) {
       engineeringAndResearch[key] = date
+    }
+
+    if (writingSection == true) {
+      writing[key] = date
     }
 
     if (speakingSection == true) {
@@ -126,7 +144,13 @@ function Overview () {
         ))}
 
         <h4 className='text-start text-2xl'>Writing</h4>
-        <p className='px-2 hover:bg-blue-500  active:bg-blue-500 rounded-lg'>Ethical and Responsible Use of AI in Academic Study</p>
+        {/* <p className='px-2 hover:bg-blue-500  active:bg-blue-500 rounded-lg'>Ethical and Responsible Use of AI in Academic Study</p> */}
+         {Object.entries(writing).map(([key, value]) => (
+            <p  key={key}className='flex px-2 py-1 text-sm justify-between hover:bg-blue-500 rounded-lg active:bg-blue-500 rounded-lg' onClick={() => updateContent(key)}>
+                <span className='truncate'>{key}</span>
+                <span className='pl-5'>{value}</span>
+            </p>                        
+        ))}
         <h4 className='text-start text-2xl'>Speaking</h4>
         {Object.entries(speaking).map(([key, value]) => (
             <p  key={key}className='flex px-2 py-1 text-sm justify-between hover:bg-blue-500 rounded-lg active:bg-blue-500 rounded-lg' onClick={() => updateContent(key)}>

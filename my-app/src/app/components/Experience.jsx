@@ -17,9 +17,19 @@ function ExperienceOverview () {
         
         <Timeline className='w-70 mt-5'>
             <Timeline.Item>
+                <p>Engineering @ Caelo</p>
+                <p><small>Summer 2025</small></p>
+                <p>&nbsp;</p>
+            </Timeline.Item>
+            <Timeline.Item>
                 <p>Jane Street Estimathon</p>
                 <p><small>Participant - Jane Street HQ, New York</small></p>               
                 <p><small>June 2025</small></p>
+                <p>&nbsp;</p>
+            </Timeline.Item>
+            <Timeline.Item>
+                <p>Mckinsey Forward Program</p>
+                <small>April 2025 - July 2025</small>
                 <p>&nbsp;</p>
             </Timeline.Item>
             <Timeline.Item>
@@ -47,17 +57,7 @@ function ExperienceOverview () {
                 <small>July 2024 - August 2024</small>
                 <p>&nbsp;</p>
             </Timeline.Item>
-            <Timeline.Item>
-                <p>Vanguard Technology Development Explore Program</p>
-                <small>July 2024</small>
-                <p>&nbsp;</p>
-            </Timeline.Item>
-            <Timeline.Item>
-                <p>Software @ Scale AI (Contract)</p>
-                <small>Jan 2024</small>
-                <p>&nbsp;</p>
-            </Timeline.Item>
-        </Timeline>
+       </Timeline>
       </div>
       </>
     )

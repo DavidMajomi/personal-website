@@ -14,7 +14,7 @@ function Main() {
   return (
     <>
     <section id="home">
-    <div className='relative bg-cover bg-[url(./assets/oooscillate.svg)] bg-no-repeat min-h-svh'>
+    <div className='relative min-h-svh'>
         <div className="px-2 sm:px-10 md:px-20 pt-[10svh] sm:pt-[15svh] fade-in">
 
         <h1 className='text-4xl sm:text-[3.2em]'>Hi, I'm David Majomi</h1>
