@@ -56,7 +56,7 @@ function Overview () {
     },
     "Ethical and Responsible Use of AI in Academic Study": {
       date: 2024,
-      summary: "Wrote on how to navigate ethics and enhanced learning with AI while I was on the college newspaper.",
+      summary: "Wrote on how to navigate ethics and enhanced learning with AI while I was at the college newspaper.",
       links: [{ name: "Article", value: "https://gleaner.rutgers.edu/2024/11/27/ethical-and-responsible-use-of-ai-in-academic-study/"}],
       writing: true,
     },
