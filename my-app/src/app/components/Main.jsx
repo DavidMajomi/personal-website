@@ -34,7 +34,7 @@ function Main() {
             <h3>TECHNICAL SKILLS:</h3>
             <div className=''>
                 <li>Backend: Flask, REST APIs, PHP, MariaDB/MySQL, SQLite3, Docker</li>
-                <li>Fronten: HtML, CSS, Javascript, React Js</li>
+                <li>Frontend: HtML, CSS, Javascript, React Js</li>
                 <li>Languages: C++, Python, Java, SQL, GO</li>
                 <li>Development Tools: Git, GitHub, VS Code, Code Blocks, VCPKG, CMAKE, Make</li>
                 <li>Libraries & Frameworks: Boost C++, SQLAlchemy, Pandas, Streamlit, Fernet</li>
