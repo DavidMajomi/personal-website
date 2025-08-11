@@ -188,7 +188,7 @@ function Overview () {
             <Currently/>
           </div>
 
-          <div className='rounded-lg h-min w-full lg:ml-4 lg:w-61/100 xl:w-62/100 bg-white/30 backdrop-blur-md mt-6'> 
+          <div className='rounded-lg h-min w-full lg:ml-4 lg:w-61/100 xl:w-62/100 bg-white/5 backdrop-blur-md mt-6'> 
             <div>
               {
                 isActive.active && <Details keyStr={ isActive.content }/>
