@@ -54,6 +54,12 @@ function Overview () {
       links: [{ name: "Article", value: "https://davidmajomi.substack.com/p/a-short-look-into-machine-learning"}],
       writing: true,
     },
+    "Neural Operators: Early Thoughts and Open Questions": {
+      date: 2025,
+      summary: "Wrote my thoughts and learnings from diving into Neural Operators",
+      links: [{ name: "Article", value: "https://open.substack.com/pub/davidmajomi/p/neural-operators-early-thoughts-and?r=217jnn&utm_campaign=post&utm_medium=web&showWelcomeOnShare=true"}],
+      writing: true,
+    },
     "Ethical and Responsible Use of AI in Academic Study": {
       date: 2024,
       summary: "Wrote on how to navigate ethics and enhanced learning with AI while I was at the college newspaper.",
@@ -63,7 +69,7 @@ function Overview () {
     "AI in Academics: Navigating Ethics, University Policies, and Enhanced Learning": {
       date: 2025,
       summary: "More details coming soon",
-      links: [{/*{ name: "Very fake url" }*/}],
+      links: [{/*{ name: "demo url" }*/}],
       speaking: true,
     },
   };
