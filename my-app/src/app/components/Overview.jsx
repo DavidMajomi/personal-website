@@ -7,8 +7,8 @@ import Github from './Github'
 
 function Overview () {
   const [isActive, setActive]  = useState({
-      active : false,
-      content : ""
+      active : true,
+      content : "EconSim - Macroeconomic Simulation for Forecasting"
   })
 
   const allDetails = {
