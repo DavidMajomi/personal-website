@@ -1,7 +1,7 @@
 'use client'; 
 
 import React from 'react'
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import ExperienceOverview from './Experience'
 import Github from './Github'
 
@@ -10,6 +10,7 @@ function Overview () {
       active : true,
       content : "EconSim - Macroeconomic Simulation for Forecasting"
   })
+  const [isDesktop, setIsDesktop] = useState(false)
 
   const allDetails = {
     "EconSim - Macroeconomic Simulation for Forecasting": {
@@ -89,7 +90,6 @@ function Overview () {
     if (engineeringAndResearchSection == true) {
       engineeringAndResearch[key] = date
     }
-
     if (writingSection == true) {
       writing[key] = date
     }
@@ -106,8 +106,29 @@ function Overview () {
   const githubUrl = "https://github.com/DavidMajomi"
 
   const updateContent = (key) => {
-    setActive({active: true, content: key})
+    setActive((prev) => {
+      if (prev.content === key) {
+        // Toggle open/close when clicking the same item
+        return { active: !prev.active, content: key };
+      }
+      return { active: true, content: key };
+    })
   }
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const mq = window.matchMedia('(min-width: 1024px)'); // Tailwind 'lg'
+    const handler = (e) => setIsDesktop(e.matches);
+    setIsDesktop(mq.matches);
+    if (mq.addEventListener) {
+      mq.addEventListener('change', handler);
+      return () => mq.removeEventListener('change', handler);
+    } else {
+      // Safari fallback
+      mq.addListener(handler);
+      return () => mq.removeListener(handler);
+    }
+  }, [])
 
   function Details(props) {
     let items = allDetails[props.keyStr].links
@@ -122,7 +143,7 @@ function Overview () {
         <div className="my-5 flex flex-row">
           {items.map(( value, index ) => (
 
-            <div key={index} className="rounded-lg bg-blue-900 px-2 mx-2">
+            <div key={index} className="rounded-lg bg-indigo-900 px-2 mx-2">
               <em><a href={value.value} target="_blank">{value.name}</a></em>
             </div>
 
@@ -134,6 +155,60 @@ function Overview () {
     )
   }
 
+  function Chevron({ open }) {
+    return (
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 20 20"
+        fill="currentColor"
+        aria-hidden="true"
+        className={`h-4 w-4 transform transition-transform duration-200 ${open ? 'rotate-90' : 'rotate-0'}`}
+      >
+        <path
+          fillRule="evenodd"
+          d="M7.293 14.707a1 1 0 010-1.414L9.586 11 7.293 8.707a1 1 0 111.414-1.414l3 3a1 1 0 010 1.414l-3 3a1 1 0 01-1.414 0z"
+          clipRule="evenodd"
+        />
+      </svg>
+    );
+  }
+
+  // Generate a stable, DOM-safe id from a string
+  const toId = (str) =>
+    'section-' + String(str).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+
+  // Smooth expanding/collapsing container used for inline details and side panel
+  function Collapsible({ open, children, id }) {
+    const ref = useRef(null);
+    const [maxHeight, setMaxHeight] = useState('0px');
+    const [opacity, setOpacity] = useState(0);
+
+    useEffect(() => {
+      const el = ref.current;
+      if (!el) return;
+      if (open) {
+        const h = el.scrollHeight;
+        setMaxHeight(h + 'px');
+        requestAnimationFrame(() => setOpacity(1));
+      } else {
+        setOpacity(0);
+        setMaxHeight('0px');
+      }
+    }, [open, children]);
+
+    return (
+      <div
+        id={id}
+        ref={ref}
+        aria-hidden={!open}
+        className="overflow-hidden transition-all duration-300 ease-in-out"
+        style={{ maxHeight, opacity }}
+      >
+        {children}
+      </div>
+    );
+  }
+
   function Currently() {
 
     return (
@@ -143,26 +218,73 @@ function Overview () {
         <h5 className='text-start text-xl '>Engineering and Research</h5>
 
         {Object.entries(engineeringAndResearch).map(([key, value]) => (
-            <p key={key}className='flex px-2 py-1 text-sm justify-between hover:bg-blue-500 rounded-lg active:bg-blue-500 rounded-lg' onClick={() => updateContent(key)}>
-                <span className='truncate'>{key}</span>
-                <span className='pl-5'>{value}</span>
-            </p>                        
+            <div key={key} className='w-full'>
+              <button
+                type='button'
+                aria-expanded={isActive.content === key && isActive.active}
+                aria-controls={toId(key)}
+                onClick={() => updateContent(key)}
+                className={`flex w-full items-center justify-between px-2 py-2 text-left text-sm rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-400/60 hover:bg-indigo-500 focus:bg-indigo-500 transition-colors ${isActive.content === key && isActive.active ? 'bg-indigo-600' : ''}`}
+              >
+                <span className='flex min-w-0 items-center gap-2'>
+                  <Chevron open={isActive.content === key && isActive.active} />
+                  <span className='truncate'>{key}</span>
+                </span>
+                <span className='pl-5 shrink-0'>{value}</span>
+              </button>
+              <Collapsible open={!isDesktop && isActive.content === key && isActive.active} id={toId(key)}>
+                <div className='mt-2 rounded-lg bg-white/5 backdrop-blur-md'>
+                  <Details keyStr={key} />
+                </div>
+              </Collapsible>
+            </div>
         ))}
 
         <h4 className='text-start text-2xl'>Writing</h4>
-        {/* <p className='px-2 hover:bg-blue-500  active:bg-blue-500 rounded-lg'>Ethical and Responsible Use of AI in Academic Study</p> */}
          {Object.entries(writing).map(([key, value]) => (
-            <p  key={key}className='flex px-2 py-1 text-sm justify-between hover:bg-blue-500 rounded-lg active:bg-blue-500 rounded-lg' onClick={() => updateContent(key)}>
-                <span className='truncate'>{key}</span>
-                <span className='pl-5'>{value}</span>
-            </p>                        
+            <div key={key} className='w-full'>
+              <button
+                type='button'
+                aria-expanded={isActive.content === key && isActive.active}
+                aria-controls={toId(key)}
+                onClick={() => updateContent(key)}
+                className={`flex w-full items-center justify-between px-2 py-2 text-left text-sm rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-400/60 hover:bg-indigo-500 focus:bg-indigo-500 transition-colors ${isActive.content === key && isActive.active ? 'bg-indigo-600' : ''}`}
+              >
+                <span className='flex min-w-0 items-center gap-2'>
+                  <Chevron open={isActive.content === key && isActive.active} />
+                  <span className='truncate'>{key}</span>
+                </span>
+                <span className='pl-5 shrink-0'>{value}</span>
+              </button>
+              <Collapsible open={!isDesktop && isActive.content === key && isActive.active} id={toId(key)}>
+                <div className='mt-2 rounded-lg bg-white/5 backdrop-blur-md'>
+                  <Details keyStr={key} />
+                </div>
+              </Collapsible>
+            </div>
         ))}
         <h4 className='text-start text-2xl'>Speaking</h4>
         {Object.entries(speaking).map(([key, value]) => (
-            <p  key={key}className='flex px-2 py-1 text-sm justify-between hover:bg-blue-500 rounded-lg active:bg-blue-500 rounded-lg' onClick={() => updateContent(key)}>
-                <span className='truncate'>{key}</span>
-                <span className='pl-5'>{value}</span>
-            </p>                        
+            <div key={key} className='w-full'>
+              <button
+                type='button'
+                aria-expanded={isActive.content === key && isActive.active}
+                aria-controls={toId(key)}
+                onClick={() => updateContent(key)}
+                className={`flex w-full items-center justify-between px-2 py-2 text-left text-sm rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-400/60 hover:bg-indigo-500 focus:bg-indigo-500 transition-colors ${isActive.content === key && isActive.active ? 'bg-indigo-600' : ''}`}
+              >
+                <span className='flex min-w-0 items-center gap-2'>
+                  <Chevron open={isActive.content === key && isActive.active} />
+                  <span className='truncate'>{key}</span>
+                </span>
+                <span className='pl-5 shrink-0'>{value}</span>
+              </button>
+              <Collapsible open={!isDesktop && isActive.content === key && isActive.active} id={toId(key)}>
+                <div className='mt-2 rounded-lg bg-white/5 backdrop-blur-md'>
+                  <Details keyStr={key} />
+                </div>
+              </Collapsible>
+            </div>
         ))}
       </div>
       </>
@@ -194,13 +316,15 @@ function Overview () {
             <Currently/>
           </div>
 
-          <div className='rounded-lg h-min w-full lg:ml-4 lg:w-61/100 xl:w-62/100 bg-white/5 backdrop-blur-md mt-6'> 
-            <div>
-              {
-                isActive.active && <Details keyStr={ isActive.content }/>
-              }
+          {isDesktop && (
+            <div className='rounded-lg h-min w-full lg:ml-4 lg:w-61/100 xl:w-62/100 bg-white/5 backdrop-blur-md mt-6'> 
+              <Collapsible open={isActive.active} id={'side-panel'}>
+                <div>
+                  <Details keyStr={ isActive.content }/>
+                </div>
+              </Collapsible>
             </div>
-          </div>
+          )}
         </div>
 
         <div className="px-1 pt-0 mt-0">
