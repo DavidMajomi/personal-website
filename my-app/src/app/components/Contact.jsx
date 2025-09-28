@@ -37,8 +37,6 @@ function Contact() {
               </div>
             </div>
 
-            {/* Subject removed per provided snippet. Add it back if needed; Formspree will capture any extra fields. */}
-
             <div>
               <label htmlFor="message" className="block text-sm text-white/80 mb-1">Message</label>
               <textarea
